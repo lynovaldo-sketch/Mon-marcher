@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon Marché</title>
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mon Marché</h1>
+    <nav>
+      <button data-vue="bord" class="actif">Tableau de bord</button>
+      <button data-vue="operations">Opérations</button>
+      <button data-vue="stock">Stock</button>
+      <button data-vue="historique">Historique</button>
+    </nav>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section id="bord">
+      <div class="filtres">
+        <button data-periode="jour" class="actif">Jour</button>
+        <button data-periode="semaine">Semaine</button>
+        <button data-periode="mois">Mois</button>
+        <input type="date" id="reference" aria-label="Date de référence">
+      </div>
+      <p id="libellePeriode"></p>
+      <div class="cartes">
+        <div class="carte caisse"><span>Caisse théorique en fin de période</span><strong id="kCaisse"></strong></div>
+        <div class="carte"><span>Ventes</span><strong id="kVentes"></strong></div>
+        <div class="carte"><span>Achats</span><strong id="kAchats"></strong></div>
+        <div class="carte"><span>Dépenses</span><strong id="kDepenses"></strong></div>
+        <div class="carte"><span>Coût des marchandises vendues</span><strong id="kCout"></strong></div>
+        <div class="carte"><span>Bénéfice brut</span><strong id="kBrut"></strong></div>
+        <div class="carte"><span>Bénéfice net estimé</span><strong id="kNet"></strong></div>
+        <div class="carte"><span>Valeur du stock en fin de période</span><strong id="kStock"></strong></div>
+      </div>
+
+      <div class="bloc">
+        <h2>Caisse (depuis le début)</h2>
+        <form id="formCapital" class="ligne">
+          <label>Capital initial (Ar)<input type="number" id="capital" min="0" step="any" required></label>
+          <button class="principal">Enregistrer le capital</button>
+        </form>
+        <dl>
+          <dt>Capital initial</dt><dd id="cCapital"></dd>
+          <dt>Ventes encaissées</dt><dd id="cVentes"></dd>
+          <dt>Achats payés</dt><dd id="cAchats"></dd>
+          <dt>Dépenses payées</dt><dd id="cDepenses"></dd>
+          <dt><b>Solde théorique</b></dt><dd id="cSolde"></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="operations" hidden>
+      <form id="formOperation" class="bloc">
+        <h2>Nouvelle opération</h2>
+        <label>Type
+          <select id="type">
+            <option value="vente">Vente (sortie de produit)</option>
+            <option value="achat">Achat (entrée de produit)</option>
+            <option value="depense">Autre dépense</option>
+          </select>
+        </label>
+        <label><span id="labelNom">Nom du produit</span><input id="nom" list="produits" maxlength="60" autocomplete="off" required></label>
+        <datalist id="produits"></datalist>
+        <p id="disponible"></p>
+        <label id="champQte">Quantité<input type="number" id="quantite" min="0.001" step="0.001"></label>
+        <label><span id="labelPrix">Prix unitaire de vente (Ar)</span><input type="number" id="prix" min="0.01" step="0.01" required></label>
+        <label>Date<input type="date" id="date" required></label>
+        <p>Total : <strong id="total">0 Ar</strong></p>
+        <button class="principal">Enregistrer l’opération</button>
+      </form>
+    </section>
+
+    <section id="stock" hidden>
+      <h2>Stock actuel</h2>
+      <div class="defile">
+        <table>
+          <thead><tr><th>Produit</th><th>Quantité disponible</th><th>Coût moyen d’achat</th><th>Valeur totale</th></tr></thead>
+          <tbody id="corpsStock"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="historique" hidden>
+      <h2>Historique</h2>
+      <div class="ligne">
+        <button id="exportCsv">Exporter en CSV</button>
+        <button id="sauvegarder">Sauvegarder (JSON)</button>
+        <button id="restaurer">Restaurer une sauvegarde</button>
+        <input type="file" id="fichier" accept=".json,application/json" hidden>
+      </div>
+      <div class="defile">
+        <table>
+          <thead><tr><th>Date</th><th>Type</th><th>Produit ou motif</th><th>Quantité</th><th>Prix unitaire</th><th>Montant</th><th>Action</th></tr></thead>
+          <tbody id="corpsHistorique"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
